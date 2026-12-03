@@ -259,6 +259,25 @@ para [razón]
 | RN-2  | X          | X          | X          |            |
 | ...   |            |            |            |            |
 
+
+### 6.2. Asociaciones y restricciones
+
+| | Empleado-realiza-Recepcion | Recepcion-se compone de-LineaRecepcion | Almacen-almacena-Inventario | LineaRecepcion-genera-Inventario | LineaRecepcion-sale-Producto | Cliente-realiza-Pedido | Pedido-consta-Producto | Herencia {completa, disjunta} | RN: precio mínimo 20 € |
+|---|---|---|---|---|---|---|---|---|---|
+| RI-1 | | | | | | | | X | |
+| RI-2 | | | | | | | | X | |
+| RI-3 | | | | | | | | X | |
+| RI-6 | | | X | X | | | | | |
+| RI-7 | X | X | | | X | | | | |
+| RI-8 | | | | | | X | X | | |
+| RF-1 | X | X | X | X | X | | | | |
+| RF-2 | | | | | | X | X | | X |
+| RF-3 | | | X | X | X | | | | |
+| RF-4 | | | | | | X | X | | |
+| RN-1 | | | | | | | | | X |
+| RN-2 | | | | | | | X | | |
+| RN-4 | | | | | | | | X | |
+
 -- fin entregable 2 --
 
 ## 7. Modelo relacional en 3FN
