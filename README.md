@@ -249,19 +249,6 @@ para [razón]
 
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:------|:-----------|:-----------|:-----------|:-----------|
-| RI-1  | X          | X          | X          | X          |
-| RI-2  |            | X          |            | X          |
-| RF-1  |            | X          |            | X          |
-| RF-2  | X          |            | X          | X          |
-| RN-1  |            | X          |            |            |
-| RN-2  | X          | X          | X          |            |
-| ...   |            |            |            |            |
-
-
-### 6.2. Asociaciones y restricciones
-
 | | Empleado-realiza-Recepcion | Recepcion-se compone de-LineaRecepcion | Almacen-almacena-Inventario | LineaRecepcion-genera-Inventario | LineaRecepcion-sale-Producto | Cliente-realiza-Pedido | Pedido-consta-Producto | Herencia {completa, disjunta} | RN: precio mínimo 20 € |
 |---|---|---|---|---|---|---|---|---|---|
 | RI-1 | | | | | | | | X | |
