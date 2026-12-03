@@ -234,7 +234,7 @@ para [razón]
 -- fin entregable 1 --
 
 ## 5. Modelo conceptual
-<img width="3024" height="4032" alt="Modelado Conceptual" src="https://github.com/user-attachments/assets/4e30d2ac-cb8e-4d91-8b0d-65a6e54e7188" />
+<img width="1082" height="848" alt="MC_IISSI drawio" src="https://github.com/user-attachments/assets/639b9819-b900-4d82-afdc-362164be9a9a" />
 
 
 ### 5.1. Diagramas de clases UML
