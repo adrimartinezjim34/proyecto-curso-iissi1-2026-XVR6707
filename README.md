@@ -272,37 +272,37 @@ para [razón]
 * Relaciones obtenidas al aplicar la transformación del modelo conceptual.
 
 ```
-Usuario(!id, #correo, contraseña, nombre, telefono)
-Empleado(!id, @usuarioId)
-Cliente(!id, @usuarioId, metodoPago)
+Usuarios(!id, #correo, contraseña, nombre, telefono)
+Empleados(!id, @usuarioId)
+Clientes(!id, @usuarioId, metodoPago)
 Almacen(!id, nombre)
-Producto(!id, stock, precioUnitario)
+Productos(!id, stock, precioUnitario)
 Recepcion(!id, @empleadoId, fecha)
-LineaRecepcion(!id, @recepcionId, @productoId, unidad)
+LineasRecepcion(!id, @recepcionId, @productoId, unidad)
 Inventario(!id, #numSerie, @almacenId, @lineaRecepcionId)
-Pedido(!id, #numeroReferencia, @clienteId, fechaRealizacion, precio)
-LineaPedido(!id, #(@pedidoId, @productoId), cantidad, precioUnitario)
+Pedidos(!id, #numeroReferencia, @clienteId, fechaRealizacion, precio)
+LineasPedido(!id, #(@pedidoId, @productoId), cantidad, precioUnitario)
 ```
 
 Restricciones:
-1. El precio de un pedido debe ser como mínimo de 20 €: CHECK (precio >= 20) en `Pedido`.
-2. El método de pago solo puede ser efectivo o tarjeta: CHECK (metodoPago IN ('efectivo', 'tarjeta')) en `Cliente`.
-3. El stock y los precios no pueden ser negativos: CHECK en `Producto` y `LineaPedido`.
-4. Las unidades y cantidades deben ser mayores que 0: CHECK en `LineaRecepcion` y `LineaPedido`.
-5. Un pedido debe contener al menos un producto: trigger en `LineaPedido`.
-6. Un usuario no puede ser empleado y cliente a la vez: trigger en `Empleado` y `Cliente`.
+1. El precio de un pedido debe ser como mínimo de 20 €: CHECK (precio >= 20) en `Pedidos`.
+2. El método de pago solo puede ser efectivo o tarjeta: CHECK (metodoPago IN ('efectivo', 'tarjeta')) en `Clientes`.
+3. El stock y los precios no pueden ser negativos: CHECK en `Productos` y `LineasPedido`.
+4. Las unidades y cantidades deben ser mayores que 0: CHECK en `LineasRecepcion` y `LineasPedido`.
+5. Un pedido debe contener al menos un producto: trigger en `LineasPedido`.
+6. Un usuario no puede ser empleado y cliente a la vez: trigger en `Empleados` y `Clientes`.
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
 * En el modelo conceptual se identificó la jerarquía Usuario → {Empleado, Cliente}, con restricción {completa, disjunta}.
 
-Se ha trasladado cada clase de la jerarquía a su propia relación (`Usuario`, `Empleado` y `Cliente`), y cada subclase referencia a `Usuario` mediante la clave ajena `@usuarioId`. Se ha elegido esta estrategia porque:
+Se ha trasladado cada clase de la jerarquía a su propia relación (`Usuarios`, `Empleados` y `Clientes`), y cada subclase referencia a `Usuarios` mediante la clave ajena `@usuarioId`. Se ha elegido esta estrategia porque:
 
-- Los atributos comunes (correo, contraseña, nombre, teléfono) se guardan una sola vez en `Usuario`, y así se garantiza que el correo sea único entre todos los usuarios.
-- `Recepcion` referencia a `Empleado` y `Pedido` referencia a `Cliente`, de modo que la base de datos impide que un cliente registre una recepción o que un empleado realice un pedido.
-- No aparecen valores nulos innecesarios, como ocurriría con `metodoPago` en los empleados si se usara una única relación.
+- Los atributos comunes (correo, contraseña, nombre, teléfono) se guardan una sola vez en `Usuarios`, y así se garantiza que el correo sea único entre todos los usuarios.
+- `Recepcion` referencia a `Empleados` y `Pedidos` referencia a `Clientes`, de modo que la base de datos impide que un cliente registre una recepción o que un empleado realice un pedido.
+- No aparecen valores nulos innecesarios, como ocurriría con `metodosPago` en los empleados si se usara una única relación.
 
-Hay otras alternativas viables, como crear solo las relaciones de las subclases o una única relación `Usuario` con un atributo que indique el tipo. Se han descartado porque duplican atributos o introducen nulos. El carácter completo y disjunto de la jerarquía se controla mediante triggers (restricción 6).
+Hay otras alternativas viables, como crear solo las relaciones de las subclases o una única relación `Usuarios` con un atributo que indique el tipo. Se han descartado porque duplican atributos o introducen nulos. El carácter completo y disjunto de la jerarquía se controla mediante triggers (restricción 6).
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
