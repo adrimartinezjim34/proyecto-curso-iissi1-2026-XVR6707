@@ -307,26 +307,58 @@ Hay otras alternativas viables, como crear solo las relaciones de las subclases 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+### 8. Matriz de trazabilidad MC/SQL
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+#### Leyenda de elementos del modelo tecnológico (SQL)
 
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
--- fin entregable 3 --
+* **Tablas:**
+  * `TABLA-1`: `usuarios`
+  * `TABLA-2`: `empleados`
+  * `TABLA-3`: `clientes`
+  * `TABLA-4`: `almacen`
+  * `TABLA-5`: `productos`
+  * `TABLA-6`: `recepcion`
+  * `TABLA-7`: `lineasRecepcion`
+  * `TABLA-8`: `inventario`
+  * `TABLA-9`: `pedidos`
+  * `TABLA-10`: `lineasPedido`
+* **Constraints declarativas (`CHECK` / `UNIQUE`):**
+  * `CONST-1`: `rn_venta_minima` (`CHECK (precio >= 20)` en `pedidos`)
+  * `CONST-2`: `rn_metodo_pago` (`CHECK (metodoPago IN ('efectivo', 'tarjeta'))` en `clientes`)
+  * `CONST-3`: `rn_stock_no_negativo` y `rn_precio_prod_no_negativo` (`CHECK` en `productos`)
+  * `CONST-4`: `rn_unidad_positiva` (`CHECK (unidad > 0)` en `lineasRecepcion`)
+  * `CONST-5`: `rn_cantidad_positiva` y `rn_precio_linea_no_negativo` (`CHECK` en `lineasPedido`)
+  * `CONST-6`: `UNIQUE (usuarioId)` en `empleados` y `clientes`
+  * `CONST-7`: `UNIQUE (pedidoId, productoId)` en `lineasPedido`
+* **Disparadores (`TRIGGER`):**
+  * `TRIG-1`: `tPedidoMinimoUnProductoDelete` (`BEFORE DELETE` en `lineasPedido`)
+  * `TRIG-2`: `tDualidadEmpleadosInsert` y `tDualidadEmpleadosUpdate` (`BEFORE INSERT/UPDATE` en `empleados`)
+  * `TRIG-3`: `tDualidadClientesInsert` y `tDualidadClientesUpdate` (`BEFORE INSERT/UPDATE` en `clientes`)
+
+#### Matriz MC / SQL
+
+| Elemento SQL | Usuario | Empleado | Cliente | Almacén | Producto | Recepción | LíneaRec. | Inventario | Pedido | Emp-Rec | Rec-LínRec | Alm-Inv | LínRec-Inv | LínRec-Prod | Cli-Ped | Ped-Prod | Herencia {comp., disj.} | RN-1: Venta ≥ 20€ | Restr. Método pago | Restr. Stock/Cant./Precio | Restr. Pedido ≥ 1 prod. |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **TABLA-1** | X | | | | | | | | | | | | | | | | | | | | |
+| **TABLA-2** | | X | | | | | | | | | | | | | | | X | | | | |
+| **TABLA-3** | | | X | | | | | | | | | | | | | | X | | | | |
+| **TABLA-4** | | | | X | | | | | | | | | | | | | | | | | |
+| **TABLA-5** | | | | | X | | | | | | | | | | | | | | | | |
+| **TABLA-6** | | | | | | X | | | | X | | | | | | | | | | | |
+| **TABLA-7** | | | | | | | X | | | | X | | | X | | | | | | | |
+| **TABLA-8** | | | | | | | | X | | | | X | X | | | | | | | | |
+| **TABLA-9** | | | | | | | | | X | | | | | | X | | | | | | |
+| **TABLA-10** | | | | | | | | | | | | | | | | X | | | | | |
+| **CONST-1** | | | | | | | | | X | | | | | | | | | X | | | |
+| **CONST-2** | | | X | | | | | | | | | | | | | | | | X | | |
+| **CONST-3** | | | | | X | | | | | | | | | | | | | | | X | |
+| **CONST-4** | | | | | | | X | | | | | | | | | | | | | X | |
+| **CONST-5** | | | | | | | | | | | | | | | | X | | | | X | |
+| **CONST-6** | | X | X | | | | | | | | | | | | | | X | | | | |
+| **CONST-7** | | | | | | | | | | | | | | | | X | | | | | |
+| **TRIG-1** | | | | | | | | | X | | | | | | | X | | | | | X |
+| **TRIG-2** | X | X | X | | | | | | | | | | | | | | X | | | | |
+| **TRIG-3** | X | X | X | | | | | | | | | | | | | | X | | | | |
 
 ## Referencias
 
