@@ -1,4 +1,4 @@
-INSERT INTO usuarios (correo, contrasena, nombre, telefono) VALUES
+INSERT INTO usuarios (correo, contraseña, nombre, telefono) VALUES
 ('adrian@etsiilados.es', 'hash_pass_1', 'Adrián Martínez', '600111222'),
 ('fidel@etsiilados.es', 'hash_pass_2', 'Fidel Moya', '600333444'),
 ('bar.sevilla@cliente.es', 'hash_pass_3', 'Bar La Campana', '954000111');
